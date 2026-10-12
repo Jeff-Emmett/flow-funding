@@ -1,6 +1,9 @@
 services:
   flow-funding:
-    build: .
+    # Built by CI only (kaniko -> registry); the deploy pins IMAGE_TAG. No build:
+    # key on purpose, so nothing on the host can replace CI's image with a local
+    # build. Local build: docker build -t localhost:3000/jeffemmett/flow-funding:latest .
+    image: localhost:3000/jeffemmett/flow-funding:${IMAGE_TAG:-latest}
     restart: unless-stopped
     labels:
       - "traefik.enable=true"
